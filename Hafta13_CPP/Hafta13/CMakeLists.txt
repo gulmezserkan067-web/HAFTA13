@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.16)
+project(Hafta13 LANGUAGES CXX)
+
+find_package(OpenCV REQUIRED COMPONENTS core imgcodecs imgproc objdetect features2d)
+add_executable(Hafta13 main.cpp gorev1/renk.cpp gorev2/doku.cpp gorev3/uzaklik.cpp)
+target_compile_features(Hafta13 PRIVATE cxx_std_14)
+target_include_directories(Hafta13 PRIVATE ${OpenCV_INCLUDE_DIRS})
+target_link_libraries(Hafta13 PRIVATE ${OpenCV_LIBS})
+set_target_properties(Hafta13 PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+set_property(DIRECTORY PROPERTY VS_STARTUP_PROJECT Hafta13)

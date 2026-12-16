@@ -1,0 +1,44 @@
+﻿Hafta 13 | Öznitelik vektörü oluşturma
+
+Çalıştırma
+
+ZIP'i bir klasöre çıkarıp calistir.bat dosyasını açın. Bu dosya MSYS2
+UCRT64 içindeki g++ ve OpenCV'yi kullanır. Visual Studio'da CMake ile
+derlemek için OpenCV_DIR, OpenCVConfig.cmake dosyasının bulunduğu
+klasörü göstermeli. Programı fruits.jpg ile aynı klasörde çalıştırın.
+Üç görev tek programda çalışır. Sonuçlar görev klasörlerine yazılır.
+
+Seçilen bölgeler
+
+fruits.jpg üzerinde A ve B portakal diliminden, C yeşil limonun
+kabuğundan alınan 64 x 64 piksellik bölgelerdir. Yerleri gorev1
+klasöründeki bolgeler.png üzerinde işaretlidir. Bölgeyi değiştirmek
+için main.cpp içindeki Rect(x, y, genişlik, yükseklik) değerleri
+düzenlenebilir. Vektör dosyalarında A, B ve C ayrı birer sütundur.
+
+1. Renk histogramı
+
+Mavi, yeşil ve kırmızı için 16'şar aralık kullanıldı. Her aralıktaki
+piksel sayısı bölgedeki piksel sayısına bölündü. renk.txt içinde
+0–15 mavi, 16–31 yeşil, 32–47 kırmızı değerlerini gösterir.
+
+2. Diğer öznitelikler
+
+LBP için her pikselin sekiz komşusu merkezle karşılaştırıldı. Kenarlar
+hariç 62 x 62 pikselden 256 elemanlı bir histogram elde edildi.
+HOG için 8 x 8 piksellik hücreler, 2 x 2 hücrelik bloklar ve 9 yön
+kullanıldı. Vektörün boyutu 7 x 7 x 4 x 9 = 1764 oldu.
+SIFT ve ORB için her bölgenin merkezinde bir nokta seçildi.
+SIFT 128 sayıdan, ORB ise 256 bitten oluşuyor.
+
+3. Karşılaştırma
+
+Öklid uzaklığı, karşılıklı elemanların farklarının kareleri toplanıp
+karekökü alınarak hesaplandı. ORB için farklı bitler sayıldı (Hamming).
+sonuc.txt içinde aynı sütundaki küçük değer daha yakın eşleşmeyi gösterir.
+
+A kendisiyle karşılaştırıldığında tüm uzaklıklar sıfır çıktı. Renkte
+A-B uzaklığı 0,891 ve A-C uzaklığı 1,386 oldu. Renge göre iki portakal
+bölgesi daha yakın. LBP ve HOG'da ise A ile C daha yakın çıktı.
+Bu iki yöntem gri görüntüdeki komşulukları ve kenar yönlerini ölçtüğü
+için renkleri farklı yüzeyler benzer sonuç verebilir.
